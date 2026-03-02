@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Print - Laporan Harian</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <style>
+    @page { size: A4 landscape; margin: 6mm; }
+    @media print {
+      .no-print { display: none; }
+      body { margin: 0; }
+    }
+    .print-area { width: 330mm; min-height: 215mm; }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="padding:8px;">
+    <button onclick="window.print()" class="btn-primary">Cetak</button>
+  </div>
+  <div class="print-area mx-auto">
+    <h2 style="text-align:center; font-weight:700;">LAPORAN HARIAN BERITA WARTAWAN HU. FAJAR CIREBON</h2>
+    <div class="table-wrap mt-2">
+      <table class="table print">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Edisi</th>
+            <th>Tanggal</th>
+            <th>Halaman</th>
+            <th>Kode</th>
+            <th>Isi Berita</th>
+            <th>Nama Wartawan</th>
+            </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+          
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ r['edisi'] }}</td>
+            <td>{{ r['tanggal'] }}</td>
+            <td>{{ r['halaman'] }}</td>
+            <td>{{ r['kode'] }}</td>
+            <td class="whitespace-pre-wrap">{{ r['isi'] }}</td>
+            <td>{{ r['wartawan_nama'] }}</td>
+            
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

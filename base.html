@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aplikasi Kontributor Berita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="bg-gradient-to-r from-red-600 to-red-700 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center gap-4 p-4">
+      <img src="https://fajarcirebon.com/wp-content/uploads/2025/05/Logo-13-FC-edt.jpeg" alt="Logo" class="w-16 h-16 object-contain rounded-lg bg-white p-1 shadow-md" />
+      <div class="flex-1 text-center">
+        <h1 class="font-bold text-white text-xl md:text-2xl leading-tight fade-in" style="font-family: Inter, Arial, sans-serif;">Aplikasi Kontributor Berita HU. FAJAR CIREBON</h1>
+        <p class="text-white text-xs md:text-sm opacity-80 mt-1">Jl. Pangeran Cakrabhuana No.03 Talun</p>
+      </div>
+      <div class="w-16"></div>
+    </div>
+  </header>
+  <nav class="bg-white shadow">
+    <div class="max-w-7xl mx-auto px-4">
+      <ul class="flex flex-wrap gap-2 py-3 text-sm">
+        <li><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+        <li><a class="nav-link" href="{{ url_for('wartawan') }}">Data Wartawan</a></li>
+        <li><a class="nav-link" href="{{ url_for('kontributor') }}">Kontributor</a></li>
+        <li><a class="nav-link" href="{{ url_for('opini') }}">OPINI</a></li>
+        <li><a class="nav-link" href="{{ url_for('iklan') }}">Iklan</a></li>
+        <li><a class="nav-link" href="{{ url_for('listing') }}">Listing</a></li>
+        <li><a class="nav-link" href="{{ url_for('kirim') }}">Kirim</a></li>
+        <li><a class="nav-link" href="{{ url_for('rekap') }}">Rekap</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto p-4 md:p-6">
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+  <script>
+    // simple init: add fade-in to container elements
+    document.addEventListener('DOMContentLoaded', function(){
+      document.querySelectorAll('.fade-in').forEach(function(el){ el.classList.add('fade-in'); });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title">Edit Iklan</h2>
+<form method="post" class="form-grid">
+  <div>
+    <label class="label">Tanggal</label>
+    <input type="date" name="tanggal" class="input" value="{{ row['tanggal'] }}" required />
+  </div>
+  <div>
+    <label class="label">Nama Wartawan</label>
+    <select name="wartawan_id" class="input" required>
+      {% for w in wartawan_rows %}
+      <option value="{{ w['id'] }}" {% if row['wartawan_id']==w['id'] %}selected{% endif %}>{{ w['nama'] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="md:col-span-2">
+    <label class="label">Iklan/ADV/Oplah</label>
+    <textarea name="teks" class="input h-28" required>{{ row['teks'] }}</textarea>
+  </div>
+  <div>
+    <label class="label">Ukuran</label>
+    <input name="ukuran" maxlength="15" class="input" value="{{ row['ukuran'] }}" required />
+  </div>
+  <div class="md:col-span-2 flex gap-2">
+    <button class="btn-primary" type="submit">Update</button>
+    <a class="btn-secondary" href="{{ url_for('iklan') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

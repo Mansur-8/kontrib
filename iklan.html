@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title">Iklan</h2>
+
+<form method="post" class="form-grid">
+  <div>
+    <label class="label">Tanggal</label>
+    <input type="date" name="tanggal" class="input" required />
+  </div>
+  <div>
+    <label class="label">Nama Wartawan</label>
+    <select name="wartawan_id" class="input" required>
+      <option value="">--Pilih Wartawan--</option>
+      {% for w in wartawan_rows %}
+      <option value="{{ w['id'] }}">{{ w['nama'] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="md:col-span-2">
+    <label class="label">Iklan/ADV/Oplah</label>
+    <textarea name="teks" class="input h-28" required></textarea>
+  </div>
+  <div>
+    <label class="label">Ukuran</label>
+    <input name="ukuran" maxlength="15" class="input" required />
+  </div>
+  <div class="md:col-span-2 flex gap-2">
+    <button class="btn-primary" type="submit">Simpan</button>
+    <a target="_blank" class="btn-secondary" href="{% if date_from or date_to %}{{ url_for('iklan_print') }}?{% if date_from %}from={{ date_from }}{% endif %}{% if date_to %}&to={{ date_to }}{% endif %}{% else %}{{ url_for('iklan_print') }}{% endif %}">Print</a>
+    <a target="_blank" class="btn-secondary" href="{% if date_from or date_to %}{{ url_for('export_iklan') }}?{% if date_from %}from={{ date_from }}{% endif %}{% if date_to %}&to={{ date_to }}{% endif %}{% else %}{{ url_for('export_iklan') }}{% endif %}">Export</a>
+  </div>
+</form>
+
+<form method="get" action="{{ url_for('iklan') }}" class="form-grid mt-4" id="filterForm">
+  <div>
+    <label class="label">Dari</label>
+    <input type="date" name="from" class="input" value="{{ date_from or '' }}" id="fromDate" />
+  </div>
+  <div>
+    <label class="label">Sampai</label>
+    <input type="date" name="to" class="input" value="{{ date_to or '' }}" id="toDate" />
+  </div>
+  <div class="md:col-span-2 flex gap-2">
+    <button class="btn-primary" type="submit">Filter</button>
+    <a class="btn-secondary" href="{{ url_for('iklan') }}">Reset</a>
+  </div>
+</form>
+<script>
+document.getElementById('filterForm').onsubmit = function() {
+  var from = document.getElementById('fromDate').value;
+  var to = document.getElementById('toDate').value;
+  if (from && to && from > to) {
+    alert('Tanggal "Dari" tidak boleh lebih besar dari "Sampai"!');
+    return false;
+  }
+};
+</script>
+
+<div class="table-wrap mt-6">
+<table class="table">
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Tanggal</th>
+      <th>Nama Wartawan</th>
+      <th>Iklan/ADV/Oplah</th>
+      <th>Ukuran</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ r['tanggal'] }}</td>
+      <td>{{ r['wartawan_nama'] }}</td>
+      <td class="max-w-xl whitespace-pre-wrap">{{ r['teks'] }}</td>
+      <td>{{ r['ukuran'] }}</td>
+      <td>
+        <div class="flex gap-1">
+          <a href="{{ url_for('iklan_edit', id=r['id']) }}" class="btn-edit" title="Edit">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+          </a>
+          <a href="{{ url_for('iklan_delete', id=r['id']) }}" class="btn-delete" title="Hapus" onclick="return confirm('Yakin ingin menghapus data ini?')">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+          </a>
+        </div>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-center text-gray-500">Belum ada data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

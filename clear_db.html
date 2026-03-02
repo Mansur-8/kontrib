@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title">Clear Database</h2>
+{% if message %}<div class="alert">{{ message }}</div>{% endif %}
+<form method="post" class="form-grid max-w-lg">
+  <div class="md:col-span-2">
+    <label class="label">Pilih data yang ingin dihapus:</label>
+    {% for name, label in tables %}
+    <div class="flex items-center mb-2">
+      <input type="checkbox" id="cb_{{ name }}" name="tables" value="{{ name }}" class="mr-2" />
+      <label for="cb_{{ name }}">{{ label }}</label>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="md:col-span-2 flex gap-2 mt-4">
+    <button class="btn-danger" type="submit" onclick="return confirm('Yakin ingin menghapus data yang dipilih?')">Hapus Data</button>
+  </div>
+</form>
+{% endblock %}

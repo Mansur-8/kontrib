@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title">Edit Wartawan</h2>
+<form method="post" class="form-grid">
+  <div>
+    <label class="label">Nama Wartawan</label>
+    <input name="nama" maxlength="30" class="input" value="{{ row['nama'] }}" required />
+  </div>
+  <div>
+    <label class="label">Jenis Kelamin</label>
+    <select name="jk" required class="input">
+      <option value="">--Pilih--</option>
+      <option value="Laki-laki" {% if row['jk']=='Laki-laki' %}selected{% endif %}>Laki-laki</option>
+      <option value="Perempuan" {% if row['jk']=='Perempuan' %}selected{% endif %}>Perempuan</option>
+    </select>
+  </div>
+  <div>
+    <label class="label">Jabatan</label>
+    <input name="jabatan" class="input" value="{{ row['jabatan'] or '' }}" />
+  </div>
+  <div class="md:col-span-2">
+    <label class="label">Job desk</label>
+    <input name="jobdesk" class="input" value="{{ row['jobdesk'] or '' }}" />
+  </div>
+  <div class="md:col-span-2 flex gap-2">
+    <button class="btn-primary" type="submit">Update</button>
+    <a class="btn-secondary" href="{{ url_for('wartawan') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

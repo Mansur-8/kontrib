@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title">Data Wartawan</h2>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<form method="post" class="form-grid">
+  <div>
+    <label class="label">Nama Wartawan</label>
+    <input name="nama" maxlength="30" required class="input" />
+  </div>
+  <div>
+    <label class="label">Jenis Kelamin</label>
+    <select name="jk" required class="input">
+      <option value="">--Pilih--</option>
+      <option>Laki-laki</option>
+      <option>Perempuan</option>
+    </select>
+  </div>
+  <div>
+    <label class="label">Jabatan</label>
+    <input name="jabatan" class="input" />
+  </div>
+  <div class="md:col-span-2">
+    <label class="label">Job desk</label>
+    <input name="jobdesk" class="input" />
+  </div>
+  <div class="md:col-span-2 flex gap-2">
+    <button class="btn-primary" type="submit">Simpan</button>
+  </div>
+</form>
+
+<div class="table-wrap mt-6">
+<table class="table">
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Nama</th>
+      <th>JK</th>
+      <th>Jabatan</th>
+      <th>Job desk</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ r['nama'] }}</td>
+      <td>{{ r['jk'] }}</td>
+      <td>{{ r['jabatan'] }}</td>
+      <td>{{ r['jobdesk'] }}</td>
+      <td class="flex gap-2">
+        <a class="btn-edit" href="{{ url_for('wartawan_edit', id=r['id']) }}">Edit</a>
+        <a class="btn-delete" onclick="return confirm('Hapus data ini?')" href="{{ url_for('wartawan_delete', id=r['id']) }}">Hapus</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-center text-gray-500">Belum ada data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

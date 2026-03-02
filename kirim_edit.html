@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title">Edit Kirim</h2>
+<form method="post" class="form-grid">
+  <div>
+    <label class="label">Tanggal</label>
+    <input type="date" name="tanggal" class="input" value="{{ row['tanggal'] }}" required />
+  </div>
+  <div>
+    <label class="label">Layout Selesai</label>
+    <input type="time" name="layout_selesai" class="input" value="{{ row['layout_selesai'] }}" required />
+  </div>
+  <div>
+    <label class="label">Kirim PDF</label>
+    <input type="time" name="kirim_pdf" class="input" value="{{ row['kirim_pdf'] }}" required />
+  </div>
+  <div class="md:col-span-2 flex gap-2">
+    <button class="btn-primary" type="submit">Update</button>
+    <a class="btn-secondary" href="{{ url_for('kirim') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

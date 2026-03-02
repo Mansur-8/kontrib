@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title">Edit Kontributor</h2>
+<form method="post" class="form-grid">
+  <div>
+    <label class="label">Edisi</label>
+    <input name="edisi" maxlength="20" class="input" value="{{ row['edisi'] }}" required />
+  </div>
+  <div>
+    <label class="label">Tanggal</label>
+    <input type="date" name="tanggal" class="input" value="{{ row['tanggal'] }}" required />
+  </div>
+  <div>
+    <label class="label">Halaman</label>
+    <input name="halaman" maxlength="3" class="input" value="{{ row['halaman'] }}" required />
+  </div>
+  <div>
+    <label class="label">Kode</label>
+    <select name="kode" class="input" required>
+      {% for c in CODES %}
+      <option value="{{ c }}" {% if row['kode']==c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="md:col-span-2">
+    <label class="label">Isi Berita</label>
+    <textarea name="isi" class="input h-28" required>{{ row['isi'] }}</textarea>
+  </div>
+  <div class="md:col-span-2">
+    <label class="label">Nama Wartawan</label>
+    <input name="wartawan_nama" class="input" value="{{ row['wartawan_nama'] }}" required />
+  </div>
+  <div class="md:col-span-2 flex gap-2">
+    <button class="btn-primary" type="submit">Update</button>
+    <a class="btn-secondary" href="{{ url_for('kontributor') }}">Batal</a>
+  </div>
+</form>
+{% endblock %}

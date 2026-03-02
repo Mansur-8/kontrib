@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="section-title">OPINI</h2>
+<form method="get" class="flex flex-wrap gap-2 items-end">
+  <div>
+    <label class="label">Dari Tanggal</label>
+    <input type="date" name="from" class="input" value="{{ date_from or '' }}" />
+  </div>
+  <div>
+    <label class="label">Sampai Tanggal</label>
+    <input type="date" name="to" class="input" value="{{ date_to or '' }}" />
+  </div>
+  <div>
+    <button class="btn-primary" type="submit">Filter</button>
+  </div>
+  <div>
+    <a target="_blank" class="btn-secondary" href="{{ url_for('opini_print', **{'from': date_from, 'to': date_to}) }}">Print</a>
+  </div>
+</form>
+
+<div class="table-wrap mt-4">
+<table class="table">
+  <thead>
+    <tr>
+      <th>No</th>
+      <th>Edisi</th>
+      <th>Tanggal</th>
+      <th>Halaman</th>
+      <th>Kode</th>
+      <th>Isi Berita</th>
+      <th>Nama Wartawan</th>
+      <th>Honor</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    {% set honor = HONOR_MAP.get(r['kode'], 0) %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ r['edisi'] }}</td>
+      <td>{{ r['tanggal'] }}</td>
+      <td>{{ r['halaman'] }}</td>
+      <td><span class="badge">{{ r['kode'] }}</span></td>
+      <td class="max-w-xl whitespace-pre-wrap">{{ r['isi'] }}</td>
+      <td>{{ r['wartawan_nama'] }}</td>
+      <td>Rp {{ "{:,.0f}".format(honor).replace(',', '.') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8" class="text-center text-gray-500">Tidak ada data.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<div class="mt-4 text-right font-bold text-lg">
+  Total Honor: Rp {{ "{:,.0f}".format(total_honor).replace(',', '.') }}
+</div>
+{% endblock %}

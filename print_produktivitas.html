@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laporan Produktivitas Wartawan</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+    .print-container { max-width: 1200px; margin: 0 auto; background: white; padding: 40px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #dc2626; padding-bottom: 20px; }
+    .header h1 { font-size: 24px; color: #1f2937; margin-bottom: 5px; }
+    .header p { color: #6b7280; font-size: 14px; }
+    .print-date { text-align: right; font-size: 12px; color: #6b7280; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    thead { background: #f3f4f6; }
+    th { padding: 12px; text-align: left; font-weight: bold; border: 1px solid #d1d5db; font-size: 12px; }
+    td { padding: 10px; border: 1px solid #d1d5db; font-size: 12px; }
+    tbody tr:nth-child(odd) { background: #f9fafb; }
+    tbody tr:hover { background: #f3f4f6; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: bold; }
+    .total-row { background: #fee2e2; font-weight: bold; }
+    .footer { margin-top: 40px; text-align: center; color: #6b7280; font-size: 12px; }
+    @media print {
+      body { background: white; padding: 0; }
+      .print-container { box-shadow: none; max-width: 100%; }
+      .no-print { display: none; }
+    }
+    .no-print { margin-top: 20px; text-align: center; }
+    .no-print button { padding: 10px 20px; background: #dc2626; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .no-print button:hover { background: #b91c1c; }
+  </style>
+</head>
+<body>
+  <div class="print-container">
+    <div class="header">
+      <h1>LAPORAN PRODUKTIVITAS WARTAWAN</h1>
+      <p>Harian Umum Fajar Cirebon</p>
+    </div>
+    
+    <div class="print-date">Tanggal Cetak: {{ now().strftime('%d-%m-%Y %H:%M') }}</div>
+    
+    <table>
+      <thead>
+        <tr>
+          <th class="text-center">No.</th>
+          <th>Wartawan</th>
+          <th class="text-center">BHL1</th>
+          <th class="text-center">B5K1</th>
+          <th class="text-center">B4K1</th>
+          <th class="text-center">B3K1</th>
+          <th class="text-center">B2K1</th>
+          <th class="text-center">BHLL</th>
+          <th class="text-center">B5KL</th>
+          <th class="text-center">B4KL</th>
+          <th class="text-center">B3KL</th>
+          <th class="text-center">B2KL</th>
+          <th class="text-center">Berita Muat</th>
+          <th class="text-center">Berita Kirim</th>
+          <th class="text-center">Rata-rata Pengiriman</th>
+          <th class="text-center">Point</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td class="text-center">{{ loop.index }}</td>
+          <td class="font-bold">{{ r['nama'] }}</td>
+          <td class="text-center">{{ r['counts'].get('BHL1', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('B5K1', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('B4K1', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('B3K1', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('B2K1', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('BHLL', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('B5KL', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('B4KL', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('B3KL', 0) }}</td>
+          <td class="text-center">{{ r['counts'].get('B2KL', 0) }}</td>
+          <td class="text-center">{{ r['berita_muat'] }}</td>
+          <td class="text-center">{{ r['berita_kirim'] }}</td>
+          <td class="text-center">{{ r['avg_kirim_int'] if r.get('avg_kirim_int') is not none else '-' }}</td>
+          <td class="text-center">{{ r['total_points'] }}</td>
+        </tr>
+        
+        {% endfor %}
+
+        <tr class="total-row">
+          <td colspan="2" class="text-right">TOTAL</td>
+          <td class="text-center">{{ grand_totals.get('BHL1', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('B5K1', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('B4K1', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('B3K1', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('B2K1', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('BHLL', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('B5KL', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('B4KL', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('B3KL', 0) }}</td>
+          <td class="text-center">{{ grand_totals.get('B2KL', 0) }}</td>
+          <td class="text-center">{{ grand_berita_muat }}</td>
+          <td class="text-center">{{ grand_berita_kirim }}</td>
+          <td class="text-center">{{ grand_avg_kirim_int }}</td>
+          
+          <td class="text-center">{{ grand_total_points }}</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div class="footer">
+      <p>Laporan ini dicetak dari Sistem Manajemen Kontributor Berita</p>
+    </div>
+    
+    <div class="no-print">
+      <button onclick="window.print()">Cetak</button>
+      <button onclick="window.history.back()" style="margin-left:10px;background:#6b7280;">Kembali</button>
+    </div>
+  </div>
+</body>
+</html>

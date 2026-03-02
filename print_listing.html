@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>Print Listing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <style>
+    @media print {
+      body { margin: 0; padding: 20px; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-white p-4">
+  <div class="text-center mb-4">
+    <h1 class="text-2xl font-bold">Laporan Listing Harian Wartawan</h1>
+  </div>
+  
+  <button onclick="window.print()" class="no-print btn-primary mb-4">Print</button>
+  
+  <table class="table print">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Tanggal</th>
+        <th>Nama Wartawan</th>
+        <th>Berita</th>
+        <th>Waktu</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ r['tanggal'] }}</td>
+        <td>{{ r['wartawan_nama'] }}</td>
+        <td class="max-w-xl whitespace-pre-wrap">{{ r['berita'] }}</td>
+        <td>{{ r['waktu'] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-gray-500">Belum ada data.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

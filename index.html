@@ -1,0 +1,9 @@
+{# Deprecated landing page. Root now redirects to dashboard. #}
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-20">
+  <h2 class="text-2xl font-semibold">Halaman lama dipindahkan.</h2>
+  <p class="mt-4">Anda akan diarahkan ke <a href="{{ url_for('dashboard') }}" class="btn-secondary">Dashboard</a></p>
+  <script>setTimeout(()=>{location.href='{{ url_for('dashboard') }}'}, 700);</script>
+</div>
+{% endblock %}
